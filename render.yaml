@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: zvishavane-otp-server
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 30
+    healthCheckPath: /health
+    envVars:
+      - key: APP_NAME
+        value: Zvishavane Accommodation
+      - key: OFFICIAL_OTP_EMAIL
+        value: r2010589c@students.msu.ac.zw
+      - key: OFFICIAL_OTP_WHATSAPP
+        value: "+263717005382"
+      - key: RATE_LIMIT_IP_PER_MINUTE
+        value: "30"
+      - key: RATE_LIMIT_RECIPIENT_PER_HOUR
+        value: "5"
+      - key: OTP_SHARED_TOKEN
+        generateValue: true
